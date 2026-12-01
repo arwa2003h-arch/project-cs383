@@ -40,6 +40,12 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
+وضيفي في آخر `.env` نفس سر الـ JWT اللي عند نورة (كل الخدمات لازم يكون عندها نفس السر، ولا ينرفع على GitHub):
+
+```
+JWT_SECRET=...
+```
+
 وبعدها:
 
 ```
@@ -47,6 +53,20 @@ php artisan migrate
 php artisan db:seed
 php artisan serve --port=8001
 ```
+
+---
+
+## SOAP (أروى)
+
+قبل أول مرة: فعّلي SOAP في PHP. من Laragon افتحي `php.ini` وشيلي `;` من قدام السطر:
+```
+extension=soap
+```
+وبعدها Laragon ← Stop ← Start All.
+
+- السيرفر: `POST http://127.0.0.1:8001/api/soap` (داخل order-service)
+- العمليات: `getServices` و `getServicePrice(id)`
+- صفحة التجربة: `http://localhost/project-cs383/soap-client/` (غيري `project-cs383` لاسم مجلدك، وorder-service لازم يكون شغال على 8001)
 
 ---
 

@@ -30,20 +30,10 @@ class NotificationController extends Controller
     public function index(Request $request)
     {
         $notifications = Notification::where('user_id', $this->userId($request))
-            ->orderBy('created_at', 'desc')
+            ->orderBy('id', 'desc') // newest first (bigger id = newer)
             ->get();
 
         return NotificationResource::collection($notifications);
-    }
-
-    // GET /api/notifications/unread-count  (number in the navbar)
-    public function unreadCount(Request $request)
-    {
-        $count = Notification::where('user_id', $this->userId($request))
-            ->where('is_read', false)
-            ->count();
-
-        return response()->json(['count' => $count], 200);
     }
 
     // PATCH /api/notifications/{id}/read
@@ -65,13 +55,10 @@ class NotificationController extends Controller
         return new NotificationResource($notification);
     }
 
-    // Who is the logged in user?
-    // TODO: when Norah's login is ready, take the id from the token instead:
-    //       return $request->user()->id;
-    // For now we send ?user_id=1 in Postman to test.
+    // Who is the logged in user? Her id comes from the JWT token (Norah's jwt-kit)
     private function userId(Request $request)
     {
-        return $request->input('user_id');
+        return $request->user()->id;
     }
 
     // Text of the notification (in English and Arabic)

@@ -17,6 +17,8 @@ Route::get('/lang/{locale}', function ($locale) {
 });
 
 
+// ===== Arwa: services + notifications pages =====
+// TODO: protect admin pages with the login (role) when it is ready
 
 Route::get('/services', [ServicePageController::class, 'index']);
 
