@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    // same JWT secret as auth-service (JWT_SECRET in .env)
+    'jwt' => [
+        'secret' => env('JWT_SECRET'),
+        'ttl'    => env('JWT_TTL', 120),
+    ],
+
 ];
