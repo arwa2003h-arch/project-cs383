@@ -14,7 +14,7 @@
 </head>
 <body class="d-flex flex-column min-vh-100">
 
-    {{-- TODO: navbar (next step) --}}
+    @include('partials.nav')
 
     <main class="container my-4 flex-grow-1">
         {{-- flash messages from controllers --}}
