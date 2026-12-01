@@ -113,4 +113,71 @@ class AuthTest extends TestCase
         $this->callApi('/api/_admin-only', $customer)->assertStatus(403);
         $this->callApi('/api/_admin-only', $admin)->assertStatus(200);
     }
+
+    // Laravel remembers the logged in user between requests inside ONE test
+    private function sendApi(string $method, string $uri, ?string $token = null, array $data = [])
+    {
+        $this->app['auth']->forgetGuards();
+
+        return $this->json($method, $uri, $data, $token ? ['Authorization' => "Bearer $token"] : []);
+    }
+
+    public function test_role_admin_or_staff_middleware(): void
+    {
+        Route::middleware(['auth:api', 'role:admin,staff'])->get('/api/_admin-or-staff', fn () => ['ok' => true]);
+
+        $customer = JwtService::encode(['sub' => 1, 'role' => 'customer']);
+        $staff    = JwtService::encode(['sub' => 2, 'role' => 'staff']);
+        $admin    = JwtService::encode(['sub' => 3, 'role' => 'admin']);
+
+        $this->callApi('/api/_admin-or-staff', $customer)->assertStatus(403);
+        $this->callApi('/api/_admin-or-staff', $staff)->assertStatus(200);
+        $this->callApi('/api/_admin-or-staff', $admin)->assertStatus(200);
+    }
+
+    public function test_staff_can_login_and_gets_the_staff_role(): void
+    {
+        User::factory()->create(['email' => 'staff@example.com', 'password' => 'secret1234', 'role' => 'staff']);
+
+        $response = $this->postJson('/api/login', ['email' => 'staff@example.com', 'password' => 'secret1234']);
+
+        $response->assertStatus(200)->assertJsonPath('user.role', 'staff');
+        $this->assertSame('staff', JwtService::decode($response->json('token'))['role']);
+    }
+
+    public function test_admin_can_create_staff_and_list_users(): void
+    {
+        $admin = JwtService::encode(['sub' => 1, 'role' => 'admin']);
+
+        $this->sendApi('POST', '/api/users', $admin, [
+            'name' => 'New Staff', 'email' => 'newstaff@example.com',
+            'password' => 'secret1234', 'role' => 'staff',
+        ])->assertStatus(201)->assertJsonPath('data.role', 'staff');
+
+        $this->assertDatabaseHas('users', ['email' => 'newstaff@example.com', 'role' => 'staff']);
+
+        $this->sendApi('GET', '/api/users', $admin)->assertStatus(200)->assertJsonCount(1, 'data');
+    }
+
+    public function test_only_admin_can_manage_users(): void
+    {
+        $customer = JwtService::encode(['sub' => 1, 'role' => 'customer']);
+        $staff    = JwtService::encode(['sub' => 2, 'role' => 'staff']);
+
+        $this->sendApi('GET', '/api/users')->assertStatus(401);
+        $this->sendApi('GET', '/api/users', $customer)->assertStatus(403);
+        $this->sendApi('GET', '/api/users', $staff)->assertStatus(403);
+        $this->sendApi('POST', '/api/users', $staff, [
+            'name' => 'X', 'email' => 'x@example.com', 'password' => 'secret1234', 'role' => 'admin',
+        ])->assertStatus(403);
+    }
+
+    public function test_create_user_checks_the_role(): void
+    {
+        $admin = JwtService::encode(['sub' => 1, 'role' => 'admin']);
+
+        $this->sendApi('POST', '/api/users', $admin, [
+            'name' => 'X', 'email' => 'x@example.com', 'password' => 'secret1234', 'role' => 'superhero',
+        ])->assertStatus(422);
+    }
 }

@@ -9,7 +9,7 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        //Admin account 
+        //Admin account
         $admin = User::firstOrNew(['email' => 'admin@freshlaundry.test']);
         $admin->fill([
             'name' => 'Admin',
@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
         $admin->role = 'admin'; //set it directly
         $admin->save();
 
-        //test customer 
+        //test customer
         $customer = User::firstOrNew(['email' => 'customer@freshlaundry.test']);
         $customer->fill([//firstornew == no duplicate
             'name'=> 'Test Customer',
@@ -27,5 +27,15 @@ class DatabaseSeeder extends Seeder
             'password' => 'Customer12345',
         ]);
         $customer->save();
+
+        //Staff account
+        $staff = User::firstOrNew(['email' => 'staff@freshlaundry.test']);
+        $staff->fill([
+            'name' => 'Test Staff',
+            'phone' => '0522222222',
+            'password' => 'Staff12345',
+        ]);
+        $staff->role = 'staff'; 
+        $staff->save();
     }
 }
