@@ -30,7 +30,7 @@ class NotificationController extends Controller
     public function index(Request $request)
     {
         $notifications = Notification::where('user_id', $this->userId($request))
-            ->orderBy('created_at', 'desc')
+            ->orderBy('id', 'desc') // newest first (bigger id = newer)
             ->get();
 
         return NotificationResource::collection($notifications);
