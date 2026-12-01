@@ -11,6 +11,5 @@ Route::middleware(['auth:api', 'role:admin,staff'])->group(function () {
 // Customer: her own notifications (her id comes from the token)
 Route::middleware(['auth:api', 'role:customer'])->group(function () {
     Route::get('/notifications', [NotificationController::class, 'index']);
-    Route::get('/notifications/unread-count', [NotificationController::class, 'unreadCount']);
     Route::patch('/notifications/{id}/read', [NotificationController::class, 'markAsRead']);
 });

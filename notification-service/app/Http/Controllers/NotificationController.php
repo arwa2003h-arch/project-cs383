@@ -36,16 +36,6 @@ class NotificationController extends Controller
         return NotificationResource::collection($notifications);
     }
 
-    // GET /api/notifications/unread-count  (number in the navbar)
-    public function unreadCount(Request $request)
-    {
-        $count = Notification::where('user_id', $this->userId($request))
-            ->where('is_read', false)
-            ->count();
-
-        return response()->json(['count' => $count], 200);
-    }
-
     // PATCH /api/notifications/{id}/read
     public function markAsRead(Request $request, $id)
     {

@@ -43,6 +43,10 @@ class ServicePageController extends Controller
             return [];
         }
 
+        if ($response->status() == 401) {
+            session()->now('error', __('services.login_first'));
+        }
+
         return $response->successful() ? $response->json('data') : [];
     }
 

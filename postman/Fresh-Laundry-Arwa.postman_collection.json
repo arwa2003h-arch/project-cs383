@@ -18,7 +18,7 @@
       "name": "0. Login (auth-service - Norah)",
       "item": [
         {
-          "name": "00 Login as admin (saves admin_token)",
+          "name": "01 Login as admin (saves admin_token)",
           "request": {
             "method": "POST",
             "header": [
@@ -59,7 +59,7 @@
           ]
         },
         {
-          "name": "00 Login as customer (saves customer_token)",
+          "name": "02 Login as customer (saves customer_token)",
           "request": {
             "method": "POST",
             "header": [
@@ -105,7 +105,7 @@
       "name": "1. Services (order-service)",
       "item": [
         {
-          "name": "01 List active services (anyone)",
+          "name": "03 List active services (customer)",
           "request": {
             "method": "GET",
             "header": [
@@ -120,12 +120,19 @@
             ],
             "url": "http://127.0.0.1:8001/api/services",
             "auth": {
-              "type": "noauth"
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
             }
           }
         },
         {
-          "name": "02 List all services (admin)",
+          "name": "04 List all services (admin)",
           "request": {
             "method": "GET",
             "header": [
@@ -152,7 +159,7 @@
           }
         },
         {
-          "name": "03 Show one service",
+          "name": "05 Show one service",
           "request": {
             "method": "GET",
             "header": [
@@ -167,12 +174,19 @@
             ],
             "url": "http://127.0.0.1:8001/api/services/1",
             "auth": {
-              "type": "noauth"
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
             }
           }
         },
         {
-          "name": "04 Show service not found (404)",
+          "name": "06 Show service not found (404)",
           "request": {
             "method": "GET",
             "header": [
@@ -187,12 +201,19 @@
             ],
             "url": "http://127.0.0.1:8001/api/services/999",
             "auth": {
-              "type": "noauth"
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
             }
           }
         },
         {
-          "name": "05 Add service (admin)",
+          "name": "07 Add service (admin)",
           "request": {
             "method": "POST",
             "header": [
@@ -228,7 +249,7 @@
           }
         },
         {
-          "name": "06 Add service - validation error (422)",
+          "name": "08 Add service - validation error (422)",
           "request": {
             "method": "POST",
             "header": [
@@ -264,7 +285,7 @@
           }
         },
         {
-          "name": "07 Update price only (admin)",
+          "name": "09 Update price only (admin)",
           "request": {
             "method": "PUT",
             "header": [
@@ -300,7 +321,7 @@
           }
         },
         {
-          "name": "08 Deactivate service - soft delete (admin)",
+          "name": "10 Deactivate service - soft delete (admin)",
           "request": {
             "method": "DELETE",
             "header": [
@@ -327,7 +348,7 @@
           }
         },
         {
-          "name": "09 Activate service again (admin)",
+          "name": "11 Activate service again (admin)",
           "request": {
             "method": "PATCH",
             "header": [
@@ -354,9 +375,9 @@
           }
         },
         {
-          "name": "10 Add service without login (401)",
+          "name": "12 List services without login (401)",
           "request": {
-            "method": "POST",
+            "method": "GET",
             "header": [
               {
                 "key": "Accept",
@@ -370,20 +391,11 @@
             "url": "http://127.0.0.1:8001/api/services",
             "auth": {
               "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name_en\": \"X\",\n  \"name_ar\": \"س\",\n  \"unit_price\": 5\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
           }
         },
         {
-          "name": "11 Customer tries to add a service (403)",
+          "name": "13 Customer tries to add a service (403)",
           "request": {
             "method": "POST",
             "header": [
@@ -424,7 +436,7 @@
       "name": "2. Notifications (notification-service)",
       "item": [
         {
-          "name": "12 Create notification (staff/admin, like the Order service)",
+          "name": "14 Create notification (admin/staff, like the Order service)",
           "request": {
             "method": "POST",
             "header": [
@@ -460,7 +472,7 @@
           }
         },
         {
-          "name": "13 Create notification - wrong status (422)",
+          "name": "15 Create notification - wrong status (422)",
           "request": {
             "method": "POST",
             "header": [
@@ -496,7 +508,7 @@
           }
         },
         {
-          "name": "14 My notifications (customer)",
+          "name": "16 My notifications (customer)",
           "request": {
             "method": "GET",
             "header": [
@@ -523,34 +535,7 @@
           }
         },
         {
-          "name": "15 Unread count (customer)",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "http://127.0.0.1:8002/api/notifications/unread-count",
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{customer_token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "16 Mark as read (customer)",
+          "name": "17 Mark as read (customer)",
           "request": {
             "method": "PATCH",
             "header": [
@@ -577,7 +562,7 @@
           }
         },
         {
-          "name": "17 Admin tries to read customer notifications (403)",
+          "name": "18 Admin tries to read customer notifications (403)",
           "request": {
             "method": "GET",
             "header": [
@@ -604,7 +589,7 @@
           }
         },
         {
-          "name": "18 My notifications without login (401)",
+          "name": "19 My notifications without login (401)",
           "request": {
             "method": "GET",
             "header": [
