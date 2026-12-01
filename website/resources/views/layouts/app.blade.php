@@ -14,9 +14,12 @@
 </head>
 <body class="d-flex flex-column min-vh-100">
 
+    {{-- accessibility: keyboard users can jump to the content --}}
+    <a href="#main-content" class="visually-hidden-focusable">{{ __('layout.skip') }}</a>
+
     @include('partials.nav')
 
-    <main class="container my-4 flex-grow-1">
+    <main id="main-content" class="container my-4 flex-grow-1">
         {{-- flash messages from controllers --}}
         @if (session('success'))
             <div class="alert alert-success">{{ session('success') }}</div>
@@ -28,7 +31,7 @@
         @yield('content')
     </main>
 
-    <footer class="bg-dark text-white text-center py-3">
+    <footer class="bg-info-subtle text-info-emphasis text-center py-3">
         {{ __('layout.footer') }}
     </footer>
 
