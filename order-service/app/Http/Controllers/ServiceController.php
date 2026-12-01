@@ -10,10 +10,13 @@ use Illuminate\Http\Request;
 class ServiceController extends Controller
 {
     // GET /api/services
-    // Customers get active services only. Admin adds ?all=1 to see all of them.
+    // Everyone gets active services only. Admin adds ?all=1 to see all of them.
     public function index(Request $request)
     {
-        if ($request->query('all') == 1) {
+        // this route is public, so we read the user from the token here (null if no token)
+        $user = auth('api')->user();
+
+        if ($request->query('all') == 1 && $user && $user->role == 'admin') {
             $services = Service::all();
         } else {
             $services = Service::where('is_active', true)->get();

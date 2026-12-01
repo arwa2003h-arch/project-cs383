@@ -3,12 +3,109 @@
     "name": "Fresh Laundry - Arwa",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
+  "variable": [
+    {
+      "key": "admin_token",
+      "value": ""
+    },
+    {
+      "key": "customer_token",
+      "value": ""
+    }
+  ],
   "item": [
+    {
+      "name": "0. Login (auth-service - Norah)",
+      "item": [
+        {
+          "name": "00 Login as admin (saves admin_token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@freshlaundry.test\",\n  \"password\": \"Admin12345\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// save the token so the other requests can use it",
+                  "pm.collectionVariables.set('admin_token', pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "00 Login as customer (saves customer_token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"customer@freshlaundry.test\",\n  \"password\": \"Customer12345\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// save the token so the other requests can use it",
+                  "pm.collectionVariables.set('customer_token', pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
     {
       "name": "1. Services (order-service)",
       "item": [
         {
-          "name": "01 List active services (customer)",
+          "name": "01 List active services (anyone)",
           "request": {
             "method": "GET",
             "header": [
@@ -21,7 +118,10 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8001/api/services"
+            "url": "http://127.0.0.1:8001/api/services",
+            "auth": {
+              "type": "noauth"
+            }
           }
         },
         {
@@ -38,7 +138,17 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8001/api/services?all=1"
+            "url": "http://127.0.0.1:8001/api/services?all=1",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
           }
         },
         {
@@ -55,7 +165,10 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8001/api/services/1"
+            "url": "http://127.0.0.1:8001/api/services/1",
+            "auth": {
+              "type": "noauth"
+            }
           }
         },
         {
@@ -72,11 +185,14 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8001/api/services/999"
+            "url": "http://127.0.0.1:8001/api/services/999",
+            "auth": {
+              "type": "noauth"
+            }
           }
         },
         {
-          "name": "05 Add service",
+          "name": "05 Add service (admin)",
           "request": {
             "method": "POST",
             "header": [
@@ -90,6 +206,16 @@
               }
             ],
             "url": "http://127.0.0.1:8001/api/services",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name_en\": \"Ironing Express\",\n  \"name_ar\": \"كوي سريع\",\n  \"unit_price\": 6\n}",
@@ -116,6 +242,16 @@
               }
             ],
             "url": "http://127.0.0.1:8001/api/services",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name_en\": \"\",\n  \"unit_price\": 0\n}",
@@ -128,7 +264,7 @@
           }
         },
         {
-          "name": "07 Update price only",
+          "name": "07 Update price only (admin)",
           "request": {
             "method": "PUT",
             "header": [
@@ -142,6 +278,16 @@
               }
             ],
             "url": "http://127.0.0.1:8001/api/services/6",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"unit_price\": 7\n}",
@@ -154,7 +300,7 @@
           }
         },
         {
-          "name": "08 Deactivate service (soft delete)",
+          "name": "08 Deactivate service - soft delete (admin)",
           "request": {
             "method": "DELETE",
             "header": [
@@ -167,11 +313,21 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8001/api/services/6"
+            "url": "http://127.0.0.1:8001/api/services/6",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
           }
         },
         {
-          "name": "09 Activate service again",
+          "name": "09 Activate service again (admin)",
           "request": {
             "method": "PATCH",
             "header": [
@@ -184,7 +340,82 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8001/api/services/6/activate"
+            "url": "http://127.0.0.1:8001/api/services/6/activate",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "10 Add service without login (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8001/api/services",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name_en\": \"X\",\n  \"name_ar\": \"س\",\n  \"unit_price\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "11 Customer tries to add a service (403)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8001/api/services",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name_en\": \"X\",\n  \"name_ar\": \"س\",\n  \"unit_price\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
           }
         }
       ]
@@ -193,7 +424,7 @@
       "name": "2. Notifications (notification-service)",
       "item": [
         {
-          "name": "10 Create notification (from Order service)",
+          "name": "12 Create notification (staff/admin, like the Order service)",
           "request": {
             "method": "POST",
             "header": [
@@ -207,9 +438,19 @@
               }
             ],
             "url": "http://127.0.0.1:8002/api/notifications",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"user_id\": 1,\n  \"order_id\": 5,\n  \"status\": \"Ready for Pickup\"\n}",
+              "raw": "{\n  \"user_id\": 2,\n  \"order_id\": 5,\n  \"status\": \"Ready for Pickup\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -219,7 +460,7 @@
           }
         },
         {
-          "name": "11 Create notification - wrong status (422)",
+          "name": "13 Create notification - wrong status (422)",
           "request": {
             "method": "POST",
             "header": [
@@ -233,9 +474,19 @@
               }
             ],
             "url": "http://127.0.0.1:8002/api/notifications",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"user_id\": 1,\n  \"order_id\": 5,\n  \"status\": \"Washing\"\n}",
+              "raw": "{\n  \"user_id\": 2,\n  \"order_id\": 5,\n  \"status\": \"Washing\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -245,7 +496,7 @@
           }
         },
         {
-          "name": "12 My notifications (customer 1)",
+          "name": "14 My notifications (customer)",
           "request": {
             "method": "GET",
             "header": [
@@ -258,11 +509,21 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8002/api/notifications?user_id=1"
+            "url": "http://127.0.0.1:8002/api/notifications",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            }
           }
         },
         {
-          "name": "13 Unread count",
+          "name": "15 Unread count (customer)",
           "request": {
             "method": "GET",
             "header": [
@@ -275,11 +536,21 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8002/api/notifications/unread-count?user_id=1"
+            "url": "http://127.0.0.1:8002/api/notifications/unread-count",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            }
           }
         },
         {
-          "name": "14 Mark as read",
+          "name": "16 Mark as read (customer)",
           "request": {
             "method": "PATCH",
             "header": [
@@ -293,21 +564,22 @@
               }
             ],
             "url": "http://127.0.0.1:8002/api/notifications/1/read",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"user_id\": 1\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
                 }
-              }
+              ]
             }
           }
         },
         {
-          "name": "15 Mark other customer's notification (403)",
+          "name": "17 Admin tries to read customer notifications (403)",
           "request": {
-            "method": "PATCH",
+            "method": "GET",
             "header": [
               {
                 "key": "Accept",
@@ -318,15 +590,36 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8002/api/notifications/1/read",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"user_id\": 2\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
+            "url": "http://127.0.0.1:8002/api/notifications",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
                 }
+              ]
+            }
+          }
+        },
+        {
+          "name": "18 My notifications without login (401)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
               }
+            ],
+            "url": "http://127.0.0.1:8002/api/notifications",
+            "auth": {
+              "type": "noauth"
             }
           }
         }

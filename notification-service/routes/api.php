@@ -3,13 +3,14 @@
 use App\Http\Controllers\NotificationController;
 use Illuminate\Support\Facades\Route;
 
-// TODO: when Norah's login is ready, put these routes inside:
-//       Route::middleware('auth:api')->group(function () { ... });
+// Called by the Order service when staff or admin change an order status
+Route::middleware(['auth:api', 'role:admin,staff'])->group(function () {
+    Route::post('/notifications', [NotificationController::class, 'store']);
+});
 
-// Called by the Order service
-Route::post('/notifications', [NotificationController::class, 'store']);
-
-// Used by the customer (through the website)
-Route::get('/notifications', [NotificationController::class, 'index']);
-Route::get('/notifications/unread-count', [NotificationController::class, 'unreadCount']);
-Route::patch('/notifications/{id}/read', [NotificationController::class, 'markAsRead']);
+// Customer: her own notifications (her id comes from the token)
+Route::middleware(['auth:api', 'role:customer'])->group(function () {
+    Route::get('/notifications', [NotificationController::class, 'index']);
+    Route::get('/notifications/unread-count', [NotificationController::class, 'unreadCount']);
+    Route::patch('/notifications/{id}/read', [NotificationController::class, 'markAsRead']);
+});
