@@ -5,11 +5,9 @@ use App\Http\Controllers\ServicePageController;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Route;
 
-
 Route::get('/', function () {
     return redirect('/services');
 });
-
 
 Route::get('/lang/{locale}', function ($locale) {
     abort_unless(in_array($locale, ['en', 'ar']), 400);
