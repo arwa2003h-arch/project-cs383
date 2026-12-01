@@ -4,6 +4,7 @@ use App\Http\Controllers\NotificationPageController;
 use App\Http\Controllers\ServicePageController;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthPageController;
 
 Route::get('/', function () {
     return redirect('/services');
@@ -30,3 +31,9 @@ Route::patch('/admin/services/{id}/activate', [ServicePageController::class, 'ac
 
 Route::get('/notifications', [NotificationPageController::class, 'index']);
 Route::patch('/notifications/{id}/read', [NotificationPageController::class, 'markAsRead'])->name('notifications.read');
+//Login/out - reg (Norah) 
+Route::get('/login', [AuthPageController::class, 'showLogin']);
+Route::post('/login', [AuthPageController::class, 'login']);
+Route::get('/register', [AuthPageController::class, 'showRegister']);
+Route::post('/register', [AuthPageController::class, 'register']);
+Route::post('/logout', [AuthPageController::class, 'logout']);
