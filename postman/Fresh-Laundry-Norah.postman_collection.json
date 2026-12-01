@@ -1,0 +1,107 @@
+{
+  "info": {
+    "name": "Fresh Laundry - Norah (auth-service)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Register (new customer)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const j = pm.response.json();", "if (j.token) { pm.collectionVariables.set('token', j.token); }"] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test1@example.com\",\n  \"phone\": \"0500000001\",\n  \"password\": \"secret1234\",\n  \"password_confirmation\": \"secret1234\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{base_url}}/api/register"
+      }
+    },
+    {
+      "name": "2. Login as ADMIN (saves token)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const j = pm.response.json();", "if (j.token) { pm.collectionVariables.set('token', j.token); }"] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@freshlaundry.test\",\n  \"password\": \"Admin12345\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{base_url}}/api/login"
+      }
+    },
+    {
+      "name": "3. Login as STAFF (saves token)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const j = pm.response.json();", "if (j.token) { pm.collectionVariables.set('token', j.token); }"] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"staff@freshlaundry.test\",\n  \"password\": \"Staff12345\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{base_url}}/api/login"
+      }
+    },
+    {
+      "name": "4. Login as CUSTOMER (saves token)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const j = pm.response.json();", "if (j.token) { pm.collectionVariables.set('token', j.token); }"] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"customer@freshlaundry.test\",\n  \"password\": \"Customer12345\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{base_url}}/api/login"
+      }
+    },
+    {
+      "name": "5. Login with wrong password (expect 401)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@freshlaundry.test\",\n  \"password\": \"wrong\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{base_url}}/api/login"
+      }
+    },
+    {
+      "name": "6. Me (uses saved token)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+        "url": "{{base_url}}/api/me"
+      }
+    },
+    {
+      "name": "7. Me without token (expect 401)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "auth": { "type": "noauth" },
+        "url": "{{base_url}}/api/me"
+      }
+    },
+    {
+      "name": "8. List users (needs ADMIN token)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+        "url": "{{base_url}}/api/users"
+      }
+    },
+    {
+      "name": "9. Create staff (needs ADMIN token)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"New Staff\",\n  \"email\": \"staff2@example.com\",\n  \"phone\": \"0533333333\",\n  \"password\": \"secret1234\",\n  \"role\": \"staff\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{base_url}}/api/users"
+      }
+    },
+    {
+      "name": "10. Logout",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+        "url": "{{base_url}}/api/logout"
+      }
+    }
+  ]
+}
