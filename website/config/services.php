@@ -19,6 +19,10 @@ return [
         'url' => env('AUTH_SERVICE_URL', 'http://127.0.0.1:8000'),
     ],
 
+    // dashboard-service (Layan)
+    'dashboard' => [
+        'url' => env('DASHBOARD_SERVICE_URL', 'http://127.0.0.1:8003'),
+    ],
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

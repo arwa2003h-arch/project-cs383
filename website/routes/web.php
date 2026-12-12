@@ -5,6 +5,7 @@ use App\Http\Controllers\ServicePageController;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthPageController;
+use App\Http\Controllers\DashboardController;
 
 Route::get('/', function () {
     return redirect('/services');
@@ -37,3 +38,7 @@ Route::post('/login', [AuthPageController::class, 'login']);
 Route::get('/register', [AuthPageController::class, 'showRegister']);
 Route::post('/register', [AuthPageController::class, 'register']);
 Route::post('/logout', [AuthPageController::class, 'logout']);
+
+// ===== Layan: dashboard =====
+// TODO: admin only (next step)
+Route::get('/dashboard', [DashboardController::class, 'index']);
