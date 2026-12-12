@@ -1,11 +1,12 @@
 <?php
 
+use App\Http\Controllers\AuthPageController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\NotificationPageController;
+use App\Http\Controllers\OrderPageController;
 use App\Http\Controllers\ServicePageController;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AuthPageController;
-use App\Http\Controllers\DashboardController;
 
 Route::get('/', function () {
     return redirect('/services');
@@ -17,7 +18,6 @@ Route::get('/lang/{locale}', function ($locale) {
     App::setLocale($locale);
     return back();
 });
-
 
 // ===== Arwa: services + notifications pages =====
 // TODO: protect admin pages with the login (role) when it is ready
@@ -32,7 +32,8 @@ Route::patch('/admin/services/{id}/activate', [ServicePageController::class, 'ac
 
 Route::get('/notifications', [NotificationPageController::class, 'index']);
 Route::patch('/notifications/{id}/read', [NotificationPageController::class, 'markAsRead'])->name('notifications.read');
-//Login/out - reg (Norah) 
+
+// Login/out - reg (Norah)
 Route::get('/login', [AuthPageController::class, 'showLogin']);
 Route::post('/login', [AuthPageController::class, 'login']);
 Route::get('/register', [AuthPageController::class, 'showRegister']);
@@ -43,3 +44,7 @@ Route::post('/logout', [AuthPageController::class, 'logout']);
 Route::middleware(['admin'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index']);
 });
+
+Route::get('/orders', [OrderPageController::class, 'index']);
+Route::get('/orders/create', [OrderPageController::class, 'create']);
+Route::post('/orders', [OrderPageController::class, 'store']);

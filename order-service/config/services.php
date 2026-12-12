@@ -40,5 +40,11 @@ return [
         'secret' => env('JWT_SECRET'),
         'ttl'    => env('JWT_TTL', 120),
     ],
+    'notification' => [
+    'url' => env('NOTIFICATION_SERVICE_URL'),
+],
+'notification' => [
+    'url' => env('NOTIFICATION_SERVICE_URL'),
+],
 
 ];

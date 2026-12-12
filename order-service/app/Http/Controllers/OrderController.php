@@ -6,22 +6,20 @@ use App\Models\Order;
 use App\Models\Service;
 use App\Http\Resources\OrderResource;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 
 class OrderController extends Controller
 {
-    // My orders: customer sees only her own orders
+    // My orders: filters by user_id if provided, otherwise returns all orders
     public function index(Request $request)
     {
-        // TODO: take user id from the JWT token (Norah) instead of ?user_id=
-        $userId = $request->user_id;
+        $query = Order::latest();
 
-        if (!$userId) {
-            return response()->json(['message' => 'user_id is required'], 422);
+        if ($request->filled('user_id')) {
+            $query->where('user_id', $request->user_id);
         }
 
-        $orders = Order::where('user_id', $userId)->latest()->get();
-
-        return OrderResource::collection($orders);
+        return OrderResource::collection($query->get());
     }
 
     // Create a new order
@@ -60,6 +58,10 @@ class OrderController extends Controller
         ]);
 
         $order->refresh();
+
+        if (method_exists($this, 'notify')) {
+            $this->notify($order, $request->bearerToken());
+        }
 
         return response()->json(new OrderResource($order), 201);
     }
