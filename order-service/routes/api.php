@@ -8,8 +8,10 @@ use Illuminate\Support\Facades\Route;
 // مؤقتًا للاختبار المباشر بدون توكن
 Route::get('/orders', [OrderController::class, 'index']);
 Route::post('/orders', [OrderController::class, 'store']);
+Route::get('/orders/stats', [OrderController::class, 'stats']);
 Route::get('/orders/{id}', [OrderController::class, 'show'])->whereNumber('id');
 Route::patch('/orders/{id}/cancel', [OrderController::class, 'cancel']);
+Route::get('/services', [ServiceController::class, 'index']);
 
 // Laundry services (Arwa)
 Route::middleware(['auth:api', 'role:admin,staff,customer'])->group(function () {

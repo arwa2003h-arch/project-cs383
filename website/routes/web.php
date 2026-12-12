@@ -48,3 +48,4 @@ Route::middleware(['admin'])->group(function () {
 Route::get('/orders', [OrderPageController::class, 'index']);
 Route::get('/orders/create', [OrderPageController::class, 'create']);
 Route::post('/orders', [OrderPageController::class, 'store']);
+Route::get('/my-orders', [OrderPageController::class, 'index']);

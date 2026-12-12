@@ -9,8 +9,13 @@ class OrderPageController extends Controller
 {
     public function index()
     {
-        $response = Http::withToken(session('token'))->acceptJson()
-            ->get(config('services.order.url') . '/api/orders', ['user_id' => session('user_id')]);
+        $queryParams = [];
+        if (session()->has('user_id')) {
+            $queryParams['user_id'] = session('user_id');
+        }
+
+        $response = Http::withToken(session('token'))
+            ->get(config('services.order.url') . '/api/orders', $queryParams);
 
         $orders = $response->successful() ? ($response->json('data') ?? []) : [];
 
@@ -19,7 +24,7 @@ class OrderPageController extends Controller
 
     public function create()
     {
-        $response = Http::withToken(session('token'))->acceptJson()
+        $response = Http::withToken(session('token'))
             ->get(config('services.order.url') . '/api/services');
 
         $services = $response->successful() ? ($response->json('data') ?? []) : [];
@@ -29,13 +34,13 @@ class OrderPageController extends Controller
 
     public function store(Request $request)
     {
-        $response = Http::withToken(session('token'))->acceptJson()
+        $response = Http::withToken(session('token'))
             ->post(config('services.order.url') . '/api/orders', [
-                'user_id' => session('user_id'),
-                'customer_name' => $request->customer_name,
-                'customer_email' => $request->customer_email,
-                'service_id' => $request->service_id,
-                'item_count' => $request->item_count,
+                'user_id'        => session('user_id'),
+                'customer_name'  => $request->customer_name ?? session('user_name'),
+                'customer_email' => $request->customer_email ?? session('user_email'),
+                'service_id'     => $request->service_id,
+                'item_count'     => $request->item_count,
             ]);
 
         if ($response->successful()) {
