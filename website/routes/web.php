@@ -39,6 +39,7 @@ Route::get('/register', [AuthPageController::class, 'showRegister']);
 Route::post('/register', [AuthPageController::class, 'register']);
 Route::post('/logout', [AuthPageController::class, 'logout']);
 
-// ===== Layan: dashboard =====
-// TODO: admin only (next step)
-Route::get('/dashboard', [DashboardController::class, 'index']);
+// ===== Layan: dashboard (admin only) =====
+Route::middleware(['admin'])->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index']);
+});

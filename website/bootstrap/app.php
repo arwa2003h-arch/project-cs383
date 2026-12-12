@@ -12,8 +12,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-         $middleware->web(append: [
+        $middleware->web(append: [
             \App\Http\Middleware\SetLocale::class,
+        ]);
+
+        // short name for the admin check (Layan)
+        $middleware->alias([
+            'admin' => \App\Http\Middleware\AdminOnly::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
