@@ -180,4 +180,66 @@ class AuthTest extends TestCase
             'name' => 'X', 'email' => 'x@example.com', 'password' => 'secret1234', 'role' => 'superhero',
         ])->assertStatus(422);
     }
+
+    public function test_inactive_user_cannot_login(): void
+    {
+        User::factory()->create(['email' => 'off@example.com', 'password' => 'secret1234', 'is_active' => false]);
+
+        $this->postJson('/api/login', ['email' => 'off@example.com', 'password' => 'secret1234'])
+            ->assertStatus(403);
+    }
+
+    public function test_admin_can_edit_deactivate_and_activate_a_user(): void
+    {
+        $admin = JwtService::encode(['sub' => 999, 'role' => 'admin']);
+        $staff = User::factory()->create(['email' => 's@example.com', 'password' => 'secret1234', 'role' => 'staff']);
+
+        $this->sendApi('PUT', "/api/users/{$staff->id}", $admin, ['name' => 'New Name', 'role' => 'customer'])
+            ->assertStatus(200)
+            ->assertJsonPath('data.name', 'New Name')
+            ->assertJsonPath('data.role', 'customer');
+
+        $this->sendApi('PATCH', "/api/users/{$staff->id}/deactivate", $admin)
+            ->assertStatus(200)->assertJsonPath('data.is_active', false);
+
+        $this->postJson('/api/login', ['email' => 's@example.com', 'password' => 'secret1234'])
+            ->assertStatus(403);
+
+        $this->sendApi('PATCH', "/api/users/{$staff->id}/activate", $admin)
+            ->assertStatus(200)->assertJsonPath('data.is_active', true);
+
+        $this->postJson('/api/login', ['email' => 's@example.com', 'password' => 'secret1234'])
+            ->assertStatus(200);
+    }
+
+    public function test_admin_cannot_deactivate_or_demote_himself(): void
+    {
+        $adminUser = User::factory()->create(['role' => 'admin']);
+        $token = JwtService::encode(['sub' => $adminUser->id, 'role' => 'admin']);
+
+        $this->sendApi('PATCH', "/api/users/{$adminUser->id}/deactivate", $token)->assertStatus(422);
+        $this->sendApi('PUT', "/api/users/{$adminUser->id}", $token, ['role' => 'customer'])->assertStatus(422);
+    }
+
+    public function test_non_admin_cannot_edit_users(): void
+    {
+        $user  = User::factory()->create();
+        $staff = JwtService::encode(['sub' => 2, 'role' => 'staff']);
+
+        $this->sendApi('PUT', "/api/users/{$user->id}", $staff, ['name' => 'X'])->assertStatus(403);
+        $this->sendApi('PATCH', "/api/users/{$user->id}/deactivate", $staff)->assertStatus(403);
+    }
+
+    public function test_verify_checks_the_token_and_the_account(): void
+    {
+        $user  = User::factory()->create();
+        $token = JwtService::encode(['sub' => $user->id, 'role' => 'customer']);
+
+        $this->callApi('/api/verify', $token)->assertStatus(200)->assertJsonPath('valid', true);
+
+        $user->forceFill(['is_active' => false])->save();
+
+        $this->callApi('/api/verify', $token)->assertStatus(403)->assertJsonPath('valid', false);
+        $this->callApi('/api/verify')->assertStatus(401);
+    }
 }

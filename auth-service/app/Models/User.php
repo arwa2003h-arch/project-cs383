@@ -21,6 +21,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',//auto hash
+            'is_active' => 'boolean',
         ];
     }
 

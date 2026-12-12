@@ -87,3 +87,10 @@ and Arwa's notification controller can use `$request->user()->id` instead of `?u
 - `app/Http/Controllers/AuthController.php` — register / login / me / logout
 - `app/Http/Resources/UserResource.php`, `app/Models/User.php`
 - migration (users + `phone` + `role`), `DatabaseSeeder`, tests in `tests/`
+## REST API for third-party apps
+
+1. `POST /api/login` with `{ "email": "...", "password": "..." }`
+   returns `{ "token": "...", "token_type": "Bearer", "expires_in": 7200, "user": {...} }`
+2. Send the header `Authorization: Bearer <token>` on every other request.
+3. `GET /api/verify` returns `{ "valid": true, "user": {...} }` (403 if the account is deactivated).
+4. Data endpoints (other services): `GET /api/services` and `GET /api/orders/mine`.
