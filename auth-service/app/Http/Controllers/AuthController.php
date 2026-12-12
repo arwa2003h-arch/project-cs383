@@ -40,6 +40,10 @@ class AuthController extends Controller
         if (!$user || !Hash::check($data['password'], $user->password)) {//no user or wrong password
             return response()->json(['message' => 'Invalid email or password'], 401);
         }
+        //admin can deactivate
+        if (!$user->is_active) {
+            return response()->json(['message' => 'Your account is deactivated. Please contact the admin.'], 403);
+        }
 
         return response()->json($this->tokenResponse($user), 200);
     }
@@ -48,12 +52,27 @@ class AuthController extends Controller
     public function me(Request $request)
     {
         $user = User::find($request->user()->id);//id from token, load user from db
-
+        if (!$user->is_active) {
+            return response()->json(['message' => 'Account deactivated'], 403);
+        }
         if (!$user) {
             return response()->json(['message' => 'User not found'], 404);
         }
 
         return new UserResource($user);
+    }
+
+    // GET /api/verify (need token)
+    //for 3rd-party apps: "is token valid - is user active?"
+    public function verify(Request $request)
+    {
+        $user = User::find($request->user()->id);
+
+        if (!$user || !$user->is_active) {
+            return response()->json(['valid' => false, 'message' => 'Account not found or deactivated'], 403);
+        }
+
+        return response()->json(['valid' => true, 'user' => new UserResource($user)]);
     }
 
     //POST /api/logout 
