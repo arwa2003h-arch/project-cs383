@@ -14,7 +14,8 @@ return [
     'no_data'          => 'No order data yet.',
     'service_down'     => 'The dashboard service is not available right now.',
     'Pending'          => 'Pending',
-    'Processing'       => 'Processing',
+    'In Progress'      => 'In Progress',
+    'Ready for Pickup' => 'Ready for Pickup',
     'Completed'        => 'Completed',
     'Cancelled'        => 'Cancelled',
 ];

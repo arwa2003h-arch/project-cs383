@@ -14,7 +14,8 @@ return [
     'no_data'          => 'لا توجد بيانات طلبات حتى الآن.',
     'service_down'     => 'خدمة لوحة التحكم غير متاحة حالياً.',
     'Pending'          => 'قيد الانتظار',
-    'Processing'       => 'قيد المعالجة',
+    'In Progress'      => 'قيد التنفيذ',
+    'Ready for Pickup' => 'جاهز للاستلام',
     'Completed'        => 'مكتمل',
     'Cancelled'        => 'ملغي',
 ];

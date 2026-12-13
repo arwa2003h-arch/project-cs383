@@ -46,14 +46,15 @@ class DashboardController extends Controller
                 $totalOrders = $stats['total_orders'];
                 $totalRevenue = $stats['total_revenue'];
                 $byStatus = [
-                    'Pending'    => $stats['pending_orders'],
-                    'Processing' => $stats['processing_orders'],
-                    'Completed'  => $stats['completed_orders'],
-                    'Cancelled'  => $stats['cancelled_orders'],
+                    'Pending'          => $stats['pending_orders'],
+                    'In Progress'      => $stats['in_progress_orders'],
+                    'Ready for Pickup' => $stats['ready_for_pickup_orders'],
+                    'Completed'        => $stats['completed_orders'],
+                    'Cancelled'        => $stats['cancelled_orders'],
                 ];
             }
         } catch (\Exception $e) {
-            
+            // order-service is down: keep N/A
         }
 
         return response()->json([
