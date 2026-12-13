@@ -132,3 +132,11 @@ body {
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
 }
 #main-content .table-bordered { --bs-border-color: #e3eef0; }
+
+/* the orders pages already have their own banner: no banner inside the banner */
+#main-content .orders-hero h1.h3 {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+    margin-bottom: 0.25rem !important;
+}
