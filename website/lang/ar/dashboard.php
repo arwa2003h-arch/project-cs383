@@ -5,7 +5,7 @@ return [
     'total_orders'     => 'إجمالي الطلبات',
     'total_customers'  => 'إجمالي العملاء',
     'pending_orders'   => 'طلبات قيد الانتظار',
-    'ready_orders'     => 'جاهزة للاستلام',
+    'total_revenue'    => 'إجمالي الإيرادات (ريال)',
     'orders_by_status' => 'الطلبات حسب الحالة',
     'report'           => 'التقرير الإحصائي',
     'status'           => 'الحالة',
@@ -14,8 +14,7 @@ return [
     'no_data'          => 'لا توجد بيانات طلبات حتى الآن.',
     'service_down'     => 'خدمة لوحة التحكم غير متاحة حالياً.',
     'Pending'          => 'قيد الانتظار',
-    'In Progress'      => 'قيد التنفيذ',
-    'Ready for Pickup' => 'جاهز للاستلام',
+    'Processing'       => 'قيد المعالجة',
     'Completed'        => 'مكتمل',
     'Cancelled'        => 'ملغي',
 ];

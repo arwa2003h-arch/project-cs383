@@ -36,8 +36,8 @@
         <div class="col-md-6 col-xl-3 mb-4">
             <div class="card border-0 border-start border-4 border-info shadow-sm h-100">
                 <div class="card-body">
-                    <div class="small fw-bold text-info mb-1">{{ __('dashboard.ready_orders') }}</div>
-                    <div class="h4 mb-0 fw-bold">{{ $byStatus['Ready for Pickup'] ?? 'N/A' }}</div>
+                                       <div class="small fw-bold text-info mb-1">{{ __('dashboard.total_revenue') }}</div>
+                    <div class="h4 mb-0 fw-bold">{{ $totalRevenue }}</div>
                 </div>
             </div>
         </div>

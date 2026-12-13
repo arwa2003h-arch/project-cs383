@@ -10,7 +10,6 @@ class DashboardController extends Controller
     // GET /api/dashboard : summary numbers for the admin dashboard
     public function index(Request $request)
     {
-        // the admin token that the website sends (Norah's JWT)
         $token = $request->bearerToken();
 
         // 1) customers count from auth-service (Norah)
@@ -34,6 +33,7 @@ class DashboardController extends Controller
 
         // 2) orders numbers from order-service (Mariah)
         $totalOrders = 'N/A';
+        $totalRevenue = 'N/A';
         $byStatus = [];
 
         try {
@@ -41,16 +41,25 @@ class DashboardController extends Controller
                 ->get(config('services.order.url') . '/api/orders/stats');
 
             if ($response->successful()) {
-                $totalOrders = $response->json('total');
-                $byStatus = $response->json('by_status');
+                $stats = $response->json();
+
+                $totalOrders = $stats['total_orders'];
+                $totalRevenue = $stats['total_revenue'];
+                $byStatus = [
+                    'Pending'    => $stats['pending_orders'],
+                    'Processing' => $stats['processing_orders'],
+                    'Completed'  => $stats['completed_orders'],
+                    'Cancelled'  => $stats['cancelled_orders'],
+                ];
             }
         } catch (\Exception $e) {
-            // order-service is down: keep N/A
+            
         }
 
         return response()->json([
             'total_orders'    => $totalOrders,
             'total_customers' => $totalCustomers,
+            'total_revenue'   => $totalRevenue,
             'by_status'       => $byStatus,
         ], 200);
     }
