@@ -12,7 +12,7 @@ class NotificationPageController extends Controller
     {
         return Http::withToken(session('token'))
             ->acceptJson()
-            ->baseUrl('http://127.0.0.1:8002/api'); // Notification service
+            ->baseUrl(config('services.notification.url') . '/api'); // Notification service (address in .env)
     }
 
     public function index()

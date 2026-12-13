@@ -14,7 +14,7 @@ class ServicePageController extends Controller
         // the token is saved in the session by the login page (Norah)
         return Http::withToken(session('token'))
             ->acceptJson()
-            ->baseUrl('http://127.0.0.1:8001/api'); // Order service
+            ->baseUrl(config('services.order.url') . '/api'); // Order service (address in .env)
     }
 
     // Services list for everyone (customer sees active services only)

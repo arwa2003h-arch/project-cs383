@@ -4,7 +4,10 @@
 // and shows the request and response XML.
 // Open it with Laragon: http://localhost/fresh-laundry/soap-client/
 
-$soapUrl = 'http://127.0.0.1:8001/api/soap';
+// Address of the order-service. On demo day write the IP of the laptop
+// that runs order-service (Mariah), for example: 'http://192.168.1.20:8001'
+$orderServiceUrl = 'http://127.0.0.1:8001';
+$soapUrl = $orderServiceUrl . '/api/soap';
 
 // create the SOAP client (non-WSDL mode: we give the location and uri ourselves)
 $client = new SoapClient(null, [
