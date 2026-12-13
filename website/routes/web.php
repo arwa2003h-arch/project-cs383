@@ -23,15 +23,16 @@ Route::get('/lang/{locale}', function ($locale) {
 });
 
 // ===== Arwa: services + notifications pages =====
-// TODO: protect admin pages with the login (role) when it is ready
-
 Route::get('/services', [ServicePageController::class, 'index']);
 
-Route::get('/admin/services', [ServicePageController::class, 'adminIndex']);
-Route::post('/admin/services', [ServicePageController::class, 'store'])->name('admin.services.store');
-Route::put('/admin/services/{id}', [ServicePageController::class, 'update'])->name('admin.services.update');
-Route::delete('/admin/services/{id}', [ServicePageController::class, 'deactivate'])->name('admin.services.deactivate');
-Route::patch('/admin/services/{id}/activate', [ServicePageController::class, 'activate'])->name('admin.services.activate');
+// admin pages: only the admin (AdminOnly checks the role saved at login)
+Route::middleware(AdminOnly::class)->group(function () {
+    Route::get('/admin/services', [ServicePageController::class, 'adminIndex']);
+    Route::post('/admin/services', [ServicePageController::class, 'store'])->name('admin.services.store');
+    Route::put('/admin/services/{id}', [ServicePageController::class, 'update'])->name('admin.services.update');
+    Route::delete('/admin/services/{id}', [ServicePageController::class, 'deactivate'])->name('admin.services.deactivate');
+    Route::patch('/admin/services/{id}/activate', [ServicePageController::class, 'activate'])->name('admin.services.activate');
+});
 
 Route::get('/notifications', [NotificationPageController::class, 'index']);
 Route::patch('/notifications/{id}/read', [NotificationPageController::class, 'markAsRead'])->name('notifications.read');

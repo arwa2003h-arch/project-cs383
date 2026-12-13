@@ -49,4 +49,9 @@ return [
         'url' => env('ORDER_SERVICE_URL', 'http://127.0.0.1:8001'),
     ],
 
+    // notification-service (Arwa)
+    'notification' => [
+        'url' => env('NOTIFICATION_SERVICE_URL', 'http://127.0.0.1:8002'),
+    ],
+
 ];
