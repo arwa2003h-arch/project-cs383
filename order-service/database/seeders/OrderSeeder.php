@@ -31,7 +31,7 @@ class OrderSeeder extends Seeder
                 'customer_email' => 'mariah1@example.com',
                 'service_name'   => 'Ironing Only',
                 'item_count'     => 5,
-                'status'         => 'Processing',
+                'status'         => 'In Progress',
             ],
             [
                 'user_id'        => 2,
@@ -55,7 +55,7 @@ class OrderSeeder extends Seeder
                 'customer_email' => 'layan3@example.com',
                 'service_name'   => 'Wash and Iron',
                 'item_count'     => 6,
-                'status'         => 'Processing',
+                'status'         => 'In Progress',
             ],
             [
                 'user_id'        => 3,
@@ -63,7 +63,7 @@ class OrderSeeder extends Seeder
                 'customer_email' => 'layan3@example.com',
                 'service_name'   => 'Ironing Only',
                 'item_count'     => 2,
-                'status'         => 'Completed',
+                'status'         => 'Ready for Pickup',
             ],
             [
                 'user_id'        => 4,
@@ -71,7 +71,7 @@ class OrderSeeder extends Seeder
                 'customer_email' => 'arwa4@example.com',
                 'service_name'   => 'Dry Cleaning',
                 'item_count'     => 1,
-                'status'         => 'Pending',
+                'status'         => 'Cancelled',
             ],
             [
                 'user_id'        => 4,
@@ -87,7 +87,7 @@ class OrderSeeder extends Seeder
                 'customer_email' => 'sara5@example.com',
                 'service_name'   => 'Wash and Iron',
                 'item_count'     => 4,
-                'status'         => 'Processing',
+                'status'         => 'Ready for Pickup',
             ],
             [
                 'user_id'        => 5,

@@ -48,9 +48,18 @@ Route::middleware(['admin'])->group(function () {
 });
 
 Route::get('/orders', [OrderPageController::class, 'index']);
+Route::get('/my-orders', [OrderPageController::class, 'index']);
 Route::get('/orders/create', [OrderPageController::class, 'create']);
 Route::post('/orders', [OrderPageController::class, 'store']);
+Route::get('/orders', [OrderPageController::class, 'index']);
 Route::get('/my-orders', [OrderPageController::class, 'index']);
+Route::get('/orders/create', [OrderPageController::class, 'create']);
+Route::post('/orders', [OrderPageController::class, 'store']);
+Route::get('/orders/{id}/edit', [OrderPageController::class, 'edit']);
+Route::put('/orders/{id}', [OrderPageController::class, 'update']);
+Route::patch('/orders/{id}/cancel', [OrderPageController::class, 'cancel']);
+Route::patch('/orders/{id}/status', [OrderPageController::class, 'updateStatus']);
+
 // ===== Admin: manage users (Norah) =====
 Route::middleware(AdminOnly::class)->prefix('admin/users')->group(function () {
     Route::get('/', [AdminUserController::class, 'index']);

@@ -18,7 +18,7 @@
 </head>
 <body>
     @php
-        $colors = ['Pending' => 'warning', 'Processing' => 'info', 'In Progress' => 'info', 'Ready for Pickup' => 'primary', 'Completed' => 'success', 'Cancelled' => 'danger'];
+        $colors = ['Pending' => 'warning', 'In Progress' => 'info', 'Ready for Pickup' => 'primary', 'Completed' => 'success', 'Cancelled' => 'danger'];
         $all = collect($orders);
     @endphp
 
@@ -37,6 +37,10 @@
 
         @if(session('success'))
             <div class='alert alert-success'><i class='bi bi-check-circle'></i> {{ session('success') }}</div>
+        @endif
+
+        @if(session('error'))
+            <div class='alert alert-danger'><i class='bi bi-exclamation-circle'></i> {{ session('error') }}</div>
         @endif
 
         <div class='row g-3 mb-4'>
@@ -85,6 +89,7 @@
                             <th>Items</th>
                             <th>Total</th>
                             <th>Status</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -95,10 +100,22 @@
                                 <td>{{ $order['item_count'] }}</td>
                                 <td>{{ $order['total_price'] }} SAR</td>
                                 <td><span class='badge rounded-pill text-bg-{{ $colors[$order['status']] ?? 'secondary' }}'>{{ $order['status'] }}</span></td>
+                                <td>
+                                    @if($order['status'] == 'Pending')
+                                        <div class='d-flex gap-2'>
+                                            <a href='/orders/{{ $order['id'] }}/edit' class='btn btn-sm btn-outline-primary'><i class='bi bi-pencil'></i> Edit</a>
+                                            <form method='POST' action='/orders/{{ $order['id'] }}/cancel'>
+                                                @csrf
+                                                @method('PATCH')
+                                                <button type='submit' class='btn btn-sm btn-outline-danger'><i class='bi bi-x-circle'></i> Cancel</button>
+                                            </form>
+                                        </div>
+                                    @endif
+                                </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan='5' class='text-center py-5 text-muted'>
+                                <td colspan='6' class='text-center py-5 text-muted'>
                                     <i class='bi bi-inbox fs-1 d-block'></i>
                                     No orders yet
                                 </td>
