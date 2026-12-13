@@ -40,8 +40,10 @@ return [
         'secret' => env('JWT_SECRET'),
         'ttl'    => env('JWT_TTL', 120),
     ],
+
+    // notification-service (Arwa) - put Arwa's laptop IP in .env on presentation day
     'notification' => [
-    'url' => env('NOTIFICATION_SERVICE_URL'),
-],
+        'url' => env('NOTIFICATION_SERVICE_URL', 'http://127.0.0.1:8002'),
+    ],
 
 ];

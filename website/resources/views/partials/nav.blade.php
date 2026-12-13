@@ -1,6 +1,6 @@
-<nav class="navbar navbar-expand-lg bg-info" aria-label="{{ __('layout.main_menu') }}">
+<nav class="navbar navbar-expand-lg navbar-dark fl-navbar" aria-label="{{ __('layout.main_menu') }}">
     <div class="container">
-        <a class="navbar-brand fw-bold text-info-emphasis" href="/">{{ __('layout.app_name') }}</a>
+        <a class="navbar-brand fw-bold" href="/"><i class="bi bi-droplet-half" aria-hidden="true"></i> {{ __('layout.app_name') }}</a>
 
         {{-- menu button on small screens --}}
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
@@ -65,7 +65,7 @@
                         {{-- TODO: /logout route comes with Norah's login pages --}}
                         <form method="POST" action="/logout">
                             @csrf
-                            <button type="submit" class="btn btn-outline-dark btn-sm">{{ __('layout.logout') }}</button>
+                            <button type="submit" class="btn btn-outline-light btn-sm">{{ __('layout.logout') }}</button>
                         </form>
                     </li>
                 @else

@@ -5,110 +5,85 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 
+// Orders pages (Mariah). All data comes from order-service (port 8001).
 class OrderPageController extends Controller
 {
+    // send the request with the user's token (saved in the session at login)
     private function api()
     {
-        return Http::withToken(session('token'))->acceptJson();
+        return Http::withToken(session('token'))->acceptJson()
+            ->baseUrl(config('services.order.url') . '/api');
     }
 
-    private function url($path)
-    {
-        return config('services.order.url') . $path;
-    }
-
-    private function isStaff()
-    {
-        return in_array(session('role'), ['admin', 'staff']);
-    }
-
+    // customer: my orders  |  admin/staff: manage all orders
     public function index(Request $request)
     {
-        if ($this->isStaff()) {
-            $response = $this->api()->get($this->url('/api/orders/all'), ['status' => $request->status]);
-            $orders = $response->successful() ? ($response->json('data') ?? []) : [];
+        if (in_array(session('role'), ['admin', 'staff'])) {
+            $orders = $this->api()->get('/orders/all', ['status' => $request->status])->json('data') ?? [];
 
             return view('orders.manage', compact('orders'));
         }
 
-        $response = $this->api()->get($this->url('/api/orders'));
-        $orders = $response->successful() ? ($response->json('data') ?? []) : [];
+        $orders = $this->api()->get('/orders')->json('data') ?? [];
 
         return view('orders.index', compact('orders'));
     }
 
     public function create()
     {
-        $response = $this->api()->get($this->url('/api/services'));
-        $services = $response->successful() ? ($response->json('data') ?? []) : [];
+        $services = $this->api()->get('/services')->json('data') ?? [];
 
         return view('orders.create', compact('services'));
     }
 
     public function store(Request $request)
     {
-        $response = $this->api()->post($this->url('/api/orders'), [
-            'service_id' => $request->service_id,
-            'item_count' => $request->item_count,
-        ]);
+        $response = $this->api()->post('/orders', $request->only('service_id', 'item_count'));
 
-        if ($response->successful()) {
-            return redirect('/orders')->with('success', 'Order created successfully');
-        }
-
-        return back()->with('error', $response->json('message') ?? 'Could not create the order');
+        return $this->back($response, 'orders.created');
     }
 
     public function edit($id)
     {
-        $orderResponse = $this->api()->get($this->url('/api/orders/' . $id));
+        $order = $this->api()->get('/orders/' . $id)->json('data');
+        $services = $this->api()->get('/services')->json('data') ?? [];
 
-        if (!$orderResponse->successful()) {
-            return redirect('/orders')->with('error', 'Order not found');
+        if (!$order) {
+            return redirect('/orders')->with('error', __('orders.not_found'));
         }
-
-        $servicesResponse = $this->api()->get($this->url('/api/services'));
-        $services = $servicesResponse->successful() ? ($servicesResponse->json('data') ?? []) : [];
-        $order = $orderResponse->json();
 
         return view('orders.edit', compact('order', 'services'));
     }
 
     public function update(Request $request, $id)
     {
-        $response = $this->api()->put($this->url('/api/orders/' . $id), [
-            'service_id' => $request->service_id,
-            'item_count' => $request->item_count,
-        ]);
+        $response = $this->api()->put('/orders/' . $id, $request->only('service_id', 'item_count'));
 
-        if ($response->successful()) {
-            return redirect('/orders')->with('success', 'Order updated successfully');
-        }
-
-        return redirect('/orders')->with('error', $response->json('message') ?? 'Could not update the order');
+        return $this->back($response, 'orders.updated');
     }
 
     public function cancel($id)
     {
-        $response = $this->api()->patch($this->url('/api/orders/' . $id . '/cancel'));
+        $response = $this->api()->patch('/orders/' . $id . '/cancel');
 
-        if ($response->successful()) {
-            return redirect('/orders')->with('success', 'Order cancelled');
-        }
-
-        return redirect('/orders')->with('error', $response->json('message') ?? 'Could not cancel the order');
+        return $this->back($response, 'orders.cancelled');
     }
 
+    // admin/staff
     public function updateStatus(Request $request, $id)
     {
-        $response = $this->api()->patch($this->url('/api/orders/' . $id . '/status'), [
-            'status' => $request->status,
-        ]);
+        $response = $this->api()->patch('/orders/' . $id . '/status', $request->only('status', 'item_count'));
 
+        return $this->back($response, 'orders.status_updated');
+    }
+
+    // go back to the orders page with a success or error message
+    private function back($response, $successMessage)
+    {
         if ($response->successful()) {
-            return redirect('/orders')->with('success', 'Order status updated');
+            return redirect('/orders')->with('success', __($successMessage));
         }
 
-        return redirect('/orders')->with('error', $response->json('message') ?? 'Could not update the status');
+        return redirect('/orders')->with('error', $response->json('message') ?? __('orders.failed'));
     }
 }

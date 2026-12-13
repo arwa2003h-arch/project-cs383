@@ -1,0 +1,134 @@
+/* Fresh Laundry theme (teal) - used by every page through layouts/app.blade.php */
+
+:root {
+    --fl-teal: #0e7c86;
+    --fl-teal-dark: #0a626a;
+    --fl-teal-light: #3cc3c9;
+    --fl-teal-soft: #e6f4f5;
+    --fl-bg: #f2f8fa;
+
+    /* make Bootstrap "primary" (buttons, links, badges, focus) use the teal color */
+    --bs-primary: #0e7c86;
+    --bs-primary-rgb: 14, 124, 134;
+    --bs-link-color: #0e7c86;
+    --bs-link-color-rgb: 14, 124, 134;
+    --bs-link-hover-color: #0a626a;
+    --bs-link-hover-color-rgb: 10, 98, 106;
+}
+
+body {
+    background: var(--fl-bg);
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+/* navbar */
+.fl-navbar { background: var(--fl-teal); }
+.fl-navbar .navbar-brand,
+.fl-navbar .nav-link,
+.fl-navbar .navbar-text { color: rgba(255, 255, 255, 0.85); }
+.fl-navbar .navbar-brand,
+.fl-navbar .nav-link:hover,
+.fl-navbar .nav-link:focus,
+.fl-navbar .nav-link.active { color: #fff; }
+.fl-navbar .nav-link.active { font-weight: 600; }
+
+/* footer */
+.fl-footer { background: var(--fl-teal-soft); color: var(--fl-teal-dark); }
+
+/* buttons */
+.btn-primary, .btn-main {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--fl-teal);
+    --bs-btn-border-color: var(--fl-teal);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--fl-teal-dark);
+    --bs-btn-hover-border-color: var(--fl-teal-dark);
+    --bs-btn-active-bg: var(--fl-teal-dark);
+    --bs-btn-active-border-color: var(--fl-teal-dark);
+    --bs-btn-disabled-bg: var(--fl-teal);
+    --bs-btn-disabled-border-color: var(--fl-teal);
+}
+.btn-outline-primary {
+    --bs-btn-color: var(--fl-teal);
+    --bs-btn-border-color: var(--fl-teal);
+    --bs-btn-hover-bg: var(--fl-teal);
+    --bs-btn-hover-border-color: var(--fl-teal);
+    --bs-btn-active-bg: var(--fl-teal);
+    --bs-btn-active-border-color: var(--fl-teal);
+}
+.text-bg-primary, .bg-primary { background-color: var(--fl-teal) !important; }
+.text-primary { color: var(--fl-teal) !important; }
+
+/* form focus */
+.form-control:focus, .form-select:focus {
+    border-color: var(--fl-teal-light);
+    box-shadow: 0 0 0 0.25rem rgba(14, 124, 134, 0.2);
+}
+.form-check-input:checked { background-color: var(--fl-teal); border-color: var(--fl-teal); }
+
+/* cards and tables: soft round cards with shadow */
+.card {
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+}
+.card > .table-responsive, .card > .table { border-radius: 14px; overflow: hidden; margin-bottom: 0; }
+.table > thead th { background: var(--fl-teal-soft); }
+.list-group { border-radius: 14px; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07); }
+.list-group-item-primary { background: var(--fl-teal-soft); color: var(--fl-teal-dark); }
+
+/* page title banner (use: <div class="orders-hero"> or class="fl-hero") */
+.fl-hero, .orders-hero {
+    background: linear-gradient(135deg, var(--fl-teal), var(--fl-teal-light));
+    color: #fff;
+    border-radius: 16px;
+    padding: 28px;
+}
+
+/* small helpers used by the orders pages */
+.stat-icon { font-size: 30px; color: var(--fl-teal); }
+.form-title { color: var(--fl-teal); }
+.total-box { background: var(--fl-teal-soft); border-radius: 12px; padding: 14px; }
+.pagination { --bs-pagination-active-bg: var(--fl-teal); --bs-pagination-active-border-color: var(--fl-teal); --bs-pagination-color: var(--fl-teal); }
+
+/* ===== same look as the orders pages for every other page =====
+   (only CSS: the pages of the other girls are not changed) */
+
+/* page title -> teal banner */
+#main-content h1.h3 {
+    background: linear-gradient(135deg, var(--fl-teal), var(--fl-teal-light));
+    color: #fff;
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 1.5rem !important;
+}
+
+/* title row with a button next to it (e.g. Manage Services + Add Service) */
+#main-content .d-flex:has(> h1.h3) {
+    background: linear-gradient(135deg, var(--fl-teal), var(--fl-teal-light));
+    border-radius: 16px;
+    padding: 20px 28px;
+    margin-bottom: 1.5rem !important;
+}
+#main-content .d-flex:has(> h1.h3) > h1.h3 { background: none; padding: 0; margin: 0 !important; }
+#main-content .d-flex:has(> h1.h3) .btn-primary { --bs-btn-bg: #fff; --bs-btn-color: var(--fl-teal); --bs-btn-border-color: #fff; --bs-btn-hover-bg: var(--fl-teal-soft); --bs-btn-hover-color: var(--fl-teal-dark); }
+
+/* small form pages (login, register, edit user) -> white card */
+#main-content > .row.justify-content-center > div {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.08);
+    padding: 0 0 28px;
+    overflow: hidden;
+}
+#main-content > .row.justify-content-center > div > h1.h3 { border-radius: 0; margin-bottom: 1.5rem !important; }
+#main-content > .row.justify-content-center > div > :not(h1) { margin-left: 28px; margin-right: 28px; }
+
+/* plain tables (not inside a card) -> white rounded box */
+#main-content table.table:not(.card table) {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+}
+#main-content .table-bordered { --bs-border-color: #e3eef0; }

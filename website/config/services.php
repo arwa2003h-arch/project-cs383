@@ -43,8 +43,10 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
+
+    // order-service (Mariah orders + Arwa services)
     'order' => [
-    'url' => env('ORDER_SERVICE_URL'),
-],
+        'url' => env('ORDER_SERVICE_URL', 'http://127.0.0.1:8001'),
+    ],
 
 ];

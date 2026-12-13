@@ -11,6 +11,10 @@
     @else
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css">
     @endif
+
+    {{-- icons + Fresh Laundry teal theme (same look on every page) --}}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
 </head>
 <body class="d-flex flex-column min-vh-100">
 
@@ -31,7 +35,7 @@
         @yield('content')
     </main>
 
-    <footer class="bg-info-subtle text-info-emphasis text-center py-3">
+    <footer class="fl-footer text-center py-3">
         {{ __('layout.footer') }}
     </footer>
 

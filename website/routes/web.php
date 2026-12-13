@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Middleware\AdminOnly;
+use App\Http\Middleware\LoggedIn;
 
 Route::get('/', function () {
     return redirect('/services');
@@ -47,18 +48,22 @@ Route::middleware(['admin'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index']);
 });
 
-Route::get('/orders', [OrderPageController::class, 'index']);
-Route::get('/my-orders', [OrderPageController::class, 'index']);
-Route::get('/orders/create', [OrderPageController::class, 'create']);
-Route::post('/orders', [OrderPageController::class, 'store']);
-Route::get('/orders', [OrderPageController::class, 'index']);
-Route::get('/my-orders', [OrderPageController::class, 'index']);
-Route::get('/orders/create', [OrderPageController::class, 'create']);
-Route::post('/orders', [OrderPageController::class, 'store']);
-Route::get('/orders/{id}/edit', [OrderPageController::class, 'edit']);
-Route::put('/orders/{id}', [OrderPageController::class, 'update']);
-Route::patch('/orders/{id}/cancel', [OrderPageController::class, 'cancel']);
-Route::patch('/orders/{id}/status', [OrderPageController::class, 'updateStatus']);
+// ===== Orders pages (Mariah) - login required =====
+Route::middleware(LoggedIn::class)->group(function () {
+    // customer sees her orders, admin/staff see the manage page
+    Route::get('/orders', [OrderPageController::class, 'index']);
+    Route::get('/my-orders', [OrderPageController::class, 'index']);
+
+    // customer
+    Route::get('/orders/create', [OrderPageController::class, 'create']);
+    Route::post('/orders', [OrderPageController::class, 'store']);
+    Route::get('/orders/{id}/edit', [OrderPageController::class, 'edit'])->whereNumber('id');
+    Route::put('/orders/{id}', [OrderPageController::class, 'update'])->whereNumber('id');
+    Route::patch('/orders/{id}/cancel', [OrderPageController::class, 'cancel'])->whereNumber('id');
+
+    // admin and staff
+    Route::patch('/orders/{id}/status', [OrderPageController::class, 'updateStatus'])->whereNumber('id');
+});
 
 // ===== Admin: manage users (Norah) =====
 Route::middleware(AdminOnly::class)->prefix('admin/users')->group(function () {
