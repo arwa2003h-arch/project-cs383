@@ -119,7 +119,7 @@ if ($loggedIn) {
     $token = $_SESSION['token'];
 
     $result = callApi('GET', $orderUrl . '/api/services', null, $token);
-    if ($result['status'] == 200) {
+        if ($result['status'] == 200) {
         $services = getRows($result['data']);
     } elseif ($result['status'] == 401) {
         // token expired or not accepted: login again
@@ -134,8 +134,7 @@ if ($loggedIn) {
 }
 
 if ($loggedIn) {
-    $result = callApi('GET', $orderUrl . $ordersPath, null, $token);
-    if ($result['status'] == 200) {
+    $result = callApi('GET', $orderUrl . $ordersPath . '?user_id=' . ($_SESSION['user']['id'] ?? ''), null, $token);    if ($result['status'] == 200) {
         $orders = getRows($result['data']);
     } elseif ($result['status'] != 0 && $message == '') {
         $message = 'Could not load the orders (status ' . $result['status'] . ').';
