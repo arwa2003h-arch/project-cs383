@@ -1,106 +1,274 @@
 {
-  "info": {
-    "name": "Fresh Laundry - Norah (auth-service)",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
-  },
+  "info": {"name": "Fresh Laundry - Norah (auth-service)", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
   "variable": [
-    { "key": "base_url", "value": "http://127.0.0.1:8000" },
-    { "key": "token", "value": "" }
+    {"key": "base_url", "value": "http://127.0.0.1:8000"},
+    {"key": "token", "value": ""},
+    {"key": "user_id", "value": ""},
+    {"key": "admin_id", "value": ""},
+    {"key": "new_email", "value": ""}
   ],
   "item": [
     {
       "name": "1. Register (new customer)",
-      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const j = pm.response.json();", "if (j.token) { pm.collectionVariables.set('token', j.token); }"] } }],
+      "event": [
+        {"listen": "test", "script": {"type": "text/javascript", "exec": ["const j = pm.response.json();", "if (j.token) { pm.collectionVariables.set('token', j.token); }", "pm.test('Status is 201', function () { pm.response.to.have.status(201); });"]}}
+      ],
       "request": {
         "method": "POST",
-        "header": [{ "key": "Accept", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test1@example.com\",\n  \"phone\": \"0500000001\",\n  \"password\": \"secret1234\",\n  \"password_confirmation\": \"secret1234\"\n}", "options": { "raw": { "language": "json" } } },
-        "url": "{{base_url}}/api/register"
+        "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}],
+        "url": "{{base_url}}/api/register",
+        "body": {"mode": "raw", "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test{{$timestamp}}@example.com\",\n  \"phone\": \"0500000001\",\n  \"password\": \"secret1234\",\n  \"password_confirmation\": \"secret1234\"\n}", "options": {"raw": {"language": "json"}}},
+        "auth": {"type": "noauth"}
       }
     },
     {
       "name": "2. Login as ADMIN (saves token)",
-      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const j = pm.response.json();", "if (j.token) { pm.collectionVariables.set('token', j.token); }"] } }],
+      "event": [
+        {"listen": "test", "script": {"type": "text/javascript", "exec": ["const j = pm.response.json();", "if (j.token) { pm.collectionVariables.set('token', j.token); }", "pm.test('Status is 200', function () { pm.response.to.have.status(200); });", "if (j.user && j.user.role === 'admin') { pm.collectionVariables.set('admin_id', j.user.id); }"]}}
+      ],
       "request": {
         "method": "POST",
-        "header": [{ "key": "Accept", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@freshlaundry.test\",\n  \"password\": \"Admin12345\"\n}", "options": { "raw": { "language": "json" } } },
-        "url": "{{base_url}}/api/login"
+        "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}],
+        "url": "{{base_url}}/api/login",
+        "body": {"mode": "raw", "raw": "{\n  \"email\": \"admin@freshlaundry.test\",\n  \"password\": \"Admin12345\"\n}", "options": {"raw": {"language": "json"}}},
+        "auth": {"type": "noauth"}
       }
     },
     {
       "name": "3. Login as STAFF (saves token)",
-      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const j = pm.response.json();", "if (j.token) { pm.collectionVariables.set('token', j.token); }"] } }],
+      "event": [
+        {"listen": "test", "script": {"type": "text/javascript", "exec": ["const j = pm.response.json();", "if (j.token) { pm.collectionVariables.set('token', j.token); }", "pm.test('Status is 200', function () { pm.response.to.have.status(200); });"]}}
+      ],
       "request": {
         "method": "POST",
-        "header": [{ "key": "Accept", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\n  \"email\": \"staff@freshlaundry.test\",\n  \"password\": \"Staff12345\"\n}", "options": { "raw": { "language": "json" } } },
-        "url": "{{base_url}}/api/login"
+        "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}],
+        "url": "{{base_url}}/api/login",
+        "body": {"mode": "raw", "raw": "{\n  \"email\": \"staff@freshlaundry.test\",\n  \"password\": \"Staff12345\"\n}", "options": {"raw": {"language": "json"}}},
+        "auth": {"type": "noauth"}
       }
     },
     {
       "name": "4. Login as CUSTOMER (saves token)",
-      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const j = pm.response.json();", "if (j.token) { pm.collectionVariables.set('token', j.token); }"] } }],
+      "event": [
+        {"listen": "test", "script": {"type": "text/javascript", "exec": ["const j = pm.response.json();", "if (j.token) { pm.collectionVariables.set('token', j.token); }", "pm.test('Status is 200', function () { pm.response.to.have.status(200); });"]}}
+      ],
       "request": {
         "method": "POST",
-        "header": [{ "key": "Accept", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\n  \"email\": \"customer@freshlaundry.test\",\n  \"password\": \"Customer12345\"\n}", "options": { "raw": { "language": "json" } } },
-        "url": "{{base_url}}/api/login"
+        "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}],
+        "url": "{{base_url}}/api/login",
+        "body": {"mode": "raw", "raw": "{\n  \"email\": \"customer@freshlaundry.test\",\n  \"password\": \"Customer12345\"\n}", "options": {"raw": {"language": "json"}}},
+        "auth": {"type": "noauth"}
       }
     },
     {
-      "name": "5. Login with wrong password (expect 401)",
-      "request": {
-        "method": "POST",
-        "header": [{ "key": "Accept", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@freshlaundry.test\",\n  \"password\": \"wrong\"\n}", "options": { "raw": { "language": "json" } } },
-        "url": "{{base_url}}/api/login"
-      }
-    },
-    {
-      "name": "6. Me (uses saved token)",
+      "name": "5. CUSTOMER tries to list users (expect 403)",
+      "event": [
+        {"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 403', function () { pm.response.to.have.status(403); });"]}}
+      ],
       "request": {
         "method": "GET",
-        "header": [{ "key": "Accept", "value": "application/json" }],
-        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
-        "url": "{{base_url}}/api/me"
+        "header": [{"key": "Accept", "value": "application/json"}],
+        "url": "{{base_url}}/api/users",
+        "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}", "type": "string"}]}
       }
     },
     {
-      "name": "7. Me without token (expect 401)",
-      "request": {
-        "method": "GET",
-        "header": [{ "key": "Accept", "value": "application/json" }],
-        "auth": { "type": "noauth" },
-        "url": "{{base_url}}/api/me"
-      }
-    },
-    {
-      "name": "8. List users (needs ADMIN token)",
-      "request": {
-        "method": "GET",
-        "header": [{ "key": "Accept", "value": "application/json" }],
-        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
-        "url": "{{base_url}}/api/users"
-      }
-    },
-    {
-      "name": "9. Create staff (needs ADMIN token)",
+      "name": "6. Login with wrong password (expect 401)",
+      "event": [
+        {"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 401', function () { pm.response.to.have.status(401); });"]}}
+      ],
       "request": {
         "method": "POST",
-        "header": [{ "key": "Accept", "value": "application/json" }],
-        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
-        "body": { "mode": "raw", "raw": "{\n  \"name\": \"New Staff\",\n  \"email\": \"staff2@example.com\",\n  \"phone\": \"0533333333\",\n  \"password\": \"secret1234\",\n  \"role\": \"staff\"\n}", "options": { "raw": { "language": "json" } } },
-        "url": "{{base_url}}/api/users"
+        "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}],
+        "url": "{{base_url}}/api/login",
+        "body": {"mode": "raw", "raw": "{\n  \"email\": \"admin@freshlaundry.test\",\n  \"password\": \"wrong\"\n}", "options": {"raw": {"language": "json"}}},
+        "auth": {"type": "noauth"}
       }
     },
     {
-      "name": "10. Logout",
+      "name": "7. Me (uses saved token)",
+      "event": [
+        {"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 200', function () { pm.response.to.have.status(200); });"]}}
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Accept", "value": "application/json"}],
+        "url": "{{base_url}}/api/me",
+        "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}", "type": "string"}]}
+      }
+    },
+    {
+      "name": "8. Me without token (expect 401)",
+      "event": [
+        {"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 401', function () { pm.response.to.have.status(401); });"]}}
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Accept", "value": "application/json"}],
+        "url": "{{base_url}}/api/me",
+        "auth": {"type": "noauth"}
+      }
+    },
+    {
+      "name": "9. Verify token (expect valid true)",
+      "event": [
+        {"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 200', function () { pm.response.to.have.status(200); });", "pm.test('valid is true', function () { pm.expect(pm.response.json().valid).to.eql(true); });"]}}
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Accept", "value": "application/json"}],
+        "url": "{{base_url}}/api/verify",
+        "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}", "type": "string"}]}
+      }
+    },
+    {
+      "name": "10. Verify without token (expect 401)",
+      "event": [
+        {"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 401', function () { pm.response.to.have.status(401); });"]}}
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Accept", "value": "application/json"}],
+        "url": "{{base_url}}/api/verify",
+        "auth": {"type": "noauth"}
+      }
+    },
+    {
+      "name": "11. Login as ADMIN again (saves token)",
+      "event": [
+        {"listen": "test", "script": {"type": "text/javascript", "exec": ["const j = pm.response.json();", "if (j.token) { pm.collectionVariables.set('token', j.token); }", "pm.test('Status is 200', function () { pm.response.to.have.status(200); });", "if (j.user && j.user.role === 'admin') { pm.collectionVariables.set('admin_id', j.user.id); }"]}}
+      ],
       "request": {
         "method": "POST",
-        "header": [{ "key": "Accept", "value": "application/json" }],
-        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
-        "url": "{{base_url}}/api/logout"
+        "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}],
+        "url": "{{base_url}}/api/login",
+        "body": {"mode": "raw", "raw": "{\n  \"email\": \"admin@freshlaundry.test\",\n  \"password\": \"Admin12345\"\n}", "options": {"raw": {"language": "json"}}},
+        "auth": {"type": "noauth"}
+      }
+    },
+    {
+      "name": "12. ADMIN: list users",
+      "event": [
+        {"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 200', function () { pm.response.to.have.status(200); });"]}}
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Accept", "value": "application/json"}],
+        "url": "{{base_url}}/api/users",
+        "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}", "type": "string"}]}
+      }
+    },
+    {
+      "name": "13. ADMIN: create staff (saves user_id)",
+      "event": [
+        {"listen": "prerequest", "script": {"type": "text/javascript", "exec": ["pm.collectionVariables.set('new_email', 'staff' + Date.now() + '@example.com');"]}},
+        {"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 201', function () { pm.response.to.have.status(201); });", "pm.collectionVariables.set('user_id', pm.response.json().data.id);"]}}
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}],
+        "url": "{{base_url}}/api/users",
+        "body": {"mode": "raw", "raw": "{\n  \"name\": \"Demo Staff\",\n  \"email\": \"{{new_email}}\",\n  \"phone\": \"0533333333\",\n  \"password\": \"secret1234\",\n  \"role\": \"staff\"\n}", "options": {"raw": {"language": "json"}}},
+        "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}", "type": "string"}]}
+      }
+    },
+    {
+      "name": "14. ADMIN: show that user",
+      "event": [
+        {"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 200', function () { pm.response.to.have.status(200); });"]}}
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Accept", "value": "application/json"}],
+        "url": "{{base_url}}/api/users/{{user_id}}",
+        "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}", "type": "string"}]}
+      }
+    },
+    {
+      "name": "15. ADMIN: edit that user (name, phone)",
+      "event": [
+        {"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 200', function () { pm.response.to.have.status(200); });", "pm.test('name changed', function () { pm.expect(pm.response.json().data.name).to.eql('Edited Staff'); });"]}}
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}],
+        "url": "{{base_url}}/api/users/{{user_id}}",
+        "body": {"mode": "raw", "raw": "{\n  \"name\": \"Edited Staff\",\n  \"phone\": \"0544444444\"\n}", "options": {"raw": {"language": "json"}}},
+        "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}", "type": "string"}]}
+      }
+    },
+    {
+      "name": "16. ADMIN: DEACTIVATE that user",
+      "event": [
+        {"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 200', function () { pm.response.to.have.status(200); });", "pm.test('is_active is false', function () { pm.expect(pm.response.json().data.is_active).to.eql(false); });"]}}
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [{"key": "Accept", "value": "application/json"}],
+        "url": "{{base_url}}/api/users/{{user_id}}/deactivate",
+        "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}", "type": "string"}]}
+      }
+    },
+    {
+      "name": "17. Login as the deactivated user (expect 403)",
+      "event": [
+        {"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 403', function () { pm.response.to.have.status(403); });"]}}
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}],
+        "url": "{{base_url}}/api/login",
+        "body": {"mode": "raw", "raw": "{\n  \"email\": \"{{new_email}}\",\n  \"password\": \"secret1234\"\n}", "options": {"raw": {"language": "json"}}},
+        "auth": {"type": "noauth"}
+      }
+    },
+    {
+      "name": "18. ADMIN: ACTIVATE that user",
+      "event": [
+        {"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 200', function () { pm.response.to.have.status(200); });", "pm.test('is_active is true', function () { pm.expect(pm.response.json().data.is_active).to.eql(true); });"]}}
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [{"key": "Accept", "value": "application/json"}],
+        "url": "{{base_url}}/api/users/{{user_id}}/activate",
+        "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}", "type": "string"}]}
+      }
+    },
+    {
+      "name": "19. Login as the re-activated user (expect 200)",
+      "event": [
+        {"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 200', function () { pm.response.to.have.status(200); });"]}}
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}],
+        "url": "{{base_url}}/api/login",
+        "body": {"mode": "raw", "raw": "{\n  \"email\": \"{{new_email}}\",\n  \"password\": \"secret1234\"\n}", "options": {"raw": {"language": "json"}}},
+        "auth": {"type": "noauth"}
+      }
+    },
+    {
+      "name": "20. ADMIN: deactivate MYSELF (expect 422)",
+      "event": [
+        {"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 422', function () { pm.response.to.have.status(422); });"]}}
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [{"key": "Accept", "value": "application/json"}],
+        "url": "{{base_url}}/api/users/{{admin_id}}/deactivate",
+        "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}", "type": "string"}]}
+      }
+    },
+    {
+      "name": "21. Logout",
+      "event": [
+        {"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 200', function () { pm.response.to.have.status(200); });"]}}
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Accept", "value": "application/json"}],
+        "url": "{{base_url}}/api/logout",
+        "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}", "type": "string"}]}
       }
     }
   ]

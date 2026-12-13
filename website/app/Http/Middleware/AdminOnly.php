@@ -10,7 +10,10 @@ class AdminOnly
 {
     public function handle(Request $request, Closure $next): Response
     {
-        // only admin can continue (role is saved in the session by Norah's login)
+        if (!session('token')) {
+            return redirect('/login')->with('error', __('admin_users.login_first'));
+        }
+
         if (session('role') !== 'admin') {
             abort(403);
         }

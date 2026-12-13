@@ -7,6 +7,8 @@ use App\Http\Controllers\OrderPageController;
 use App\Http\Controllers\ServicePageController;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AdminUserController;
+use App\Http\Middleware\AdminOnly;
 
 Route::get('/', function () {
     return redirect('/services');
@@ -49,3 +51,12 @@ Route::get('/orders', [OrderPageController::class, 'index']);
 Route::get('/orders/create', [OrderPageController::class, 'create']);
 Route::post('/orders', [OrderPageController::class, 'store']);
 Route::get('/my-orders', [OrderPageController::class, 'index']);
+// ===== Admin: manage users (Norah) =====
+Route::middleware(AdminOnly::class)->prefix('admin/users')->group(function () {
+    Route::get('/', [AdminUserController::class, 'index']);
+    Route::post('/', [AdminUserController::class, 'store']);
+    Route::get('/{id}/edit', [AdminUserController::class, 'edit'])->whereNumber('id');
+    Route::put('/{id}', [AdminUserController::class, 'update'])->whereNumber('id');
+    Route::post('/{id}/deactivate', [AdminUserController::class, 'deactivate'])->whereNumber('id');
+    Route::post('/{id}/activate', [AdminUserController::class, 'activate'])->whereNumber('id');
+});

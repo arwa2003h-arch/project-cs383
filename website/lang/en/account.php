@@ -21,4 +21,5 @@ return [
     'too_many' => 'Too many login attempts. Please wait one minute and try again.',
     'service_down' => 'The login service is not available now. Please try again later.',
     'unexpected' => 'Something went wrong. Please try again.',
+    'deactivated' => 'Your account is deactivated. Please contact the admin.',
 ];
