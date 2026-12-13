@@ -139,6 +139,10 @@ class AuthPageController extends Controller
         if ($response->status() === 401) {
             return back()->withInput($oldInput)->withErrors(['email' => __('account.invalid_login')]);
         }
+        
+        if ($response->status() === 403) {
+            return back()->withInput($oldInput)->withErrors(['email' => __('account.deactivated')]);
+        }
 
         if ($response->status() === 429) {
             return back()->withInput($oldInput)->with('error', __('account.too_many'));
